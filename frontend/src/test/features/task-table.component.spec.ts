@@ -77,4 +77,54 @@ describe('TaskTableComponent', () => {
       jasmine.objectContaining({ search: 'JWT', page: 1 })
     );
   }));
+
+  it('should allow searching the same term again after clearFilters without duplicate reloads', fakeAsync(() => {
+    taskServiceSpy.getTasks.calls.reset();
+
+    component.searchTerm = 'API';
+    component.onSearchChange('API');
+    tick(300);
+    expect(taskServiceSpy.getTasks).toHaveBeenCalledTimes(1);
+    expect(taskServiceSpy.getTasks).toHaveBeenCalledWith(
+      jasmine.objectContaining({ search: 'API', page: 1 })
+    );
+
+    taskServiceSpy.getTasks.calls.reset();
+    component.clearFilters();
+    expect(component.searchTerm).toBe('');
+    expect(taskServiceSpy.getTasks).toHaveBeenCalledTimes(1);
+    expect(taskServiceSpy.getTasks).toHaveBeenCalledWith(
+      jasmine.objectContaining({ search: '', page: 1 })
+    );
+
+    // Ensure clearing filters does not trigger a delayed reload from the search stream.
+    tick(300);
+    expect(taskServiceSpy.getTasks).toHaveBeenCalledTimes(1);
+
+    taskServiceSpy.getTasks.calls.reset();
+    component.searchTerm = 'API';
+    component.onSearchChange('API');
+    tick(300);
+    expect(taskServiceSpy.getTasks).toHaveBeenCalledTimes(1);
+    expect(taskServiceSpy.getTasks).toHaveBeenCalledWith(
+      jasmine.objectContaining({ search: 'API', page: 1 })
+    );
+  }));
+
+  it('should cancel a pending debounced search when clearFilters is called', fakeAsync(() => {
+    taskServiceSpy.getTasks.calls.reset();
+
+    component.searchTerm = 'API';
+    component.onSearchChange('API');
+    tick(150);
+
+    component.clearFilters();
+    expect(taskServiceSpy.getTasks).toHaveBeenCalledTimes(1);
+    expect(taskServiceSpy.getTasks).toHaveBeenCalledWith(
+      jasmine.objectContaining({ search: '', page: 1 })
+    );
+
+    tick(300);
+    expect(taskServiceSpy.getTasks).toHaveBeenCalledTimes(1);
+  }));
 });

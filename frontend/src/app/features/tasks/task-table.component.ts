@@ -1,7 +1,7 @@
 import { Component, DestroyRef, EventEmitter, OnInit, Output, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { Subject, catchError, debounceTime, distinctUntilChanged, of, switchMap } from 'rxjs';
+import { Subject, catchError, debounceTime, distinctUntilChanged, of, skip, startWith, switchMap } from 'rxjs';
 import { Employee } from '../../core/models/employee.model';
 import { Task, TaskPayload, TaskPriority, TaskStatus } from '../../core/models/task.model';
 import { EmployeeService } from '../../core/services/employee.service';
@@ -466,6 +466,7 @@ export class TaskTableComponent implements OnInit {
   private employeeService = inject(EmployeeService);
   private destroyRef = inject(DestroyRef);
   private search$ = new Subject<string>();
+  private resetSearch$ = new Subject<void>();
   private loadTasks$ = new Subject<void>();
 
   @Output() tasksMutated = new EventEmitter<void>();
@@ -490,8 +491,14 @@ export class TaskTableComponent implements OnInit {
   employeeFilter = '';
 
   ngOnInit(): void {
-    this.search$
-      .pipe(debounceTime(300), distinctUntilChanged(), takeUntilDestroyed(this.destroyRef))
+    this.resetSearch$
+      .pipe(
+        startWith(undefined),
+        switchMap(() =>
+          this.search$.pipe(debounceTime(300), startWith(''), distinctUntilChanged(), skip(1))
+        ),
+        takeUntilDestroyed(this.destroyRef)
+      )
       .subscribe(() => {
         this.currentPage.set(1);
         this.loadTasks();
@@ -560,6 +567,8 @@ export class TaskTableComponent implements OnInit {
     this.statusFilter = '';
     this.priorityFilter = '';
     this.employeeFilter = '';
+    // Reset the debounced search pipeline so repeating the previous query isn't suppressed.
+    this.resetSearch$.next();
     this.currentPage.set(1);
     this.loadTasks();
   }
