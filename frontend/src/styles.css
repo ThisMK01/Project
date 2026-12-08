@@ -1,0 +1,240 @@
+:root {
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4f4f5;
+  --bg-hover: #f4f4f5;
+  --bg-nav: rgba(255, 255, 255, 0.85);
+  --border-hairline: #e4e4e7;
+  --border-strong: #d4d4d8;
+
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+
+  /* shadcn Light Mode: Obsidian Black Glow */
+  --cta-bg: #09090b;
+  --cta-hover: #18181b;
+  --cta-text: #fafafa;
+  --cta-glow: 0 8px 24px -4px rgba(9, 9, 11, 0.36);
+
+  --active-card-border-top: #09090b;
+  --active-card-glow: 0 12px 32px -10px rgba(9, 9, 11, 0.16);
+  --ambient-spotlight: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(9, 9, 11, 0.04), transparent 70%);
+
+  --nav-active-bg: #09090b;
+  --nav-active-text: #fafafa;
+  --nav-active-glow: 0 4px 12px -2px rgba(9, 9, 11, 0.25);
+
+  /* Priority pills - Light */
+  --prio-high-bg: #fff1f2;
+  --prio-high-border: #fecdd3;
+  --prio-high-text: #be123c;
+  --prio-high-dot: #e11d48;
+
+  --prio-med-bg: #fffbeb;
+  --prio-med-border: #fde68a;
+  --prio-med-text: #b45309;
+  --prio-med-dot: #d97706;
+
+  --prio-low-bg: #ecfdf5;
+  --prio-low-border: #a7f3d0;
+  --prio-low-text: #047857;
+  --prio-low-dot: #10b981;
+
+  /* Status pills - Light */
+  --stat-prog-bg: #f4f4f5;
+  --stat-prog-border: #d4d4d8;
+  --stat-prog-text: #09090b;
+  --stat-prog-dot: #09090b;
+  --stat-prog-dot-glow: 0 0 8px rgba(9, 9, 11, 0.55);
+
+  --stat-done-bg: #ecfdf5;
+  --stat-done-border: #a7f3d0;
+  --stat-done-text: #047857;
+  --stat-done-dot: #10b981;
+
+  --stat-pend-bg: #f4f4f5;
+  --stat-pend-border: #e4e4e7;
+  --stat-pend-text: #52525b;
+  --stat-pend-dot: #71717a;
+
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-text: #b91c1c;
+}
+
+html.dark {
+  --bg-canvas: #07070a;
+  --bg-surface: #0e0e12;
+  --bg-subtle: #141419;
+  --bg-hover: #18181f;
+  --bg-nav: rgba(7, 7, 10, 0.82);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  /* Dark Mode: Indigo Glow */
+  --cta-bg: #6366f1;
+  --cta-hover: #4f46e5;
+  --cta-text: #ffffff;
+  --cta-glow: 0 8px 24px -4px rgba(99, 102, 241, 0.45);
+
+  --active-card-border-top: #6366f1;
+  --active-card-glow: 0 12px 32px -10px rgba(99, 102, 241, 0.22);
+  --ambient-spotlight: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(99, 102, 241, 0.10), transparent 70%);
+
+  --nav-active-bg: rgba(255, 255, 255, 0.08);
+  --nav-active-text: #fafafa;
+  --nav-active-glow: none;
+
+  /* Priority pills - Dark */
+  --prio-high-bg: rgba(244, 63, 94, 0.14);
+  --prio-high-border: rgba(244, 63, 94, 0.35);
+  --prio-high-text: #fda4af;
+  --prio-high-dot: #fb7185;
+
+  --prio-med-bg: rgba(245, 158, 11, 0.14);
+  --prio-med-border: rgba(245, 158, 11, 0.32);
+  --prio-med-text: #fcd34d;
+  --prio-med-dot: #fbbf24;
+
+  --prio-low-bg: rgba(16, 185, 129, 0.12);
+  --prio-low-border: rgba(16, 185, 129, 0.30);
+  --prio-low-text: #6ee7b7;
+  --prio-low-dot: #34d399;
+
+  /* Status pills - Dark */
+  --stat-prog-bg: rgba(99, 102, 241, 0.14);
+  --stat-prog-border: rgba(99, 102, 241, 0.35);
+  --stat-prog-text: #c7d2fe;
+  --stat-prog-dot: #818cf8;
+  --stat-prog-dot-glow: 0 0 8px rgba(129, 140, 248, 0.75);
+
+  --stat-done-bg: rgba(16, 185, 129, 0.12);
+  --stat-done-border: rgba(16, 185, 129, 0.28);
+  --stat-done-text: #6ee7b7;
+  --stat-done-dot: #34d399;
+
+  --stat-pend-bg: rgba(161, 161, 170, 0.10);
+  --stat-pend-border: rgba(255, 255, 255, 0.10);
+  --stat-pend-text: #a1a1aa;
+  --stat-pend-dot: #71717a;
+
+  --danger-bg: rgba(239, 68, 68, 0.12);
+  --danger-border: rgba(239, 68, 68, 0.32);
+  --danger-text: #fca5a5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-primary-glow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0.52rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--cta-glow);
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary-glow:hover:not(:disabled) {
+  background: var(--cta-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary-glow:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.input-control {
+  width: 100%;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-control::placeholder {
+  color: var(--text-muted);
+}
+
+.input-control:focus {
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 2px rgba(9, 9, 11, 0.08);
+}
+
+html.dark .input-control:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+@keyframes pulse-skeleton {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.skeleton {
+  background: var(--bg-subtle);
+  border-radius: 6px;
+  animation: pulse-skeleton 1.4s ease-in-out infinite;
+}
